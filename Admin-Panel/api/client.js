@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('.onrender.com')
+    ? 'https://tubemartbackend.onrender.com/api'
+    : '/api');
 
 export function getAdminToken() {
   return localStorage.getItem('cb_admin_token') || '';
@@ -49,6 +53,9 @@ export async function adminRequest(path, options = {}) {
 
   if (!res.ok) {
     throw new AdminApiError(data?.message || `Request failed (${res.status})`, res.status, data);
+  }
+  if (!data) {
+    throw new AdminApiError('Server returned an unexpected non-JSON response.', res.status);
   }
   return data;
 }
