@@ -265,8 +265,8 @@ async function bootstrapPlatform() {
   if (adminCount === 0) {
     await AdminUser.create({
       id: await nextSequence('adminUsers'),
-      email: (process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@crimsonbite.in').toLowerCase(),
-      passwordHash: hashPassword(process.env.BOOTSTRAP_ADMIN_PASSWORD || 'Admin@123'),
+      email: (process.env.BOOTSTRAP_ADMIN_EMAIL || 'udyo@gmail.com').toLowerCase(),
+      passwordHash: hashPassword(process.env.BOOTSTRAP_ADMIN_PASSWORD || 'udyo'),
       name: 'Platform Super Admin',
       role: 'SUPER_ADMIN',
       phone: '',

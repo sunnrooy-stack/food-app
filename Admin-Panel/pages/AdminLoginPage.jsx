@@ -119,7 +119,7 @@ export default function AdminLoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@crimsonbite.in"
+                    placeholder="udyo@gmail.com"
                     className="flex-1 text-sm focus:outline-none"
                   />
                 </div>
