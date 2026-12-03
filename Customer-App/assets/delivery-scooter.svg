@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <defs>
+    <linearGradient id="scooterRed" x1="40" y1="30" x2="190" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E53935" />
+      <stop offset="100%" stop-color="#B71C1C" />
+    </linearGradient>
+  </defs>
+  <line x1="18" y1="134" x2="222" y2="134" stroke="#E5E5E5" stroke-width="4" stroke-linecap="round" />
+  <line x1="20" y1="88" x2="48" y2="88" stroke="#FCA5A5" stroke-width="4" stroke-linecap="round" />
+  <line x1="10" y1="102" x2="36" y2="102" stroke="#FECACA" stroke-width="4" stroke-linecap="round" />
+  <circle cx="72" cy="114" r="18" fill="#171717" />
+  <circle cx="72" cy="114" r="8" fill="#FFFFFF" />
+  <circle cx="172" cy="114" r="18" fill="#171717" />
+  <circle cx="172" cy="114" r="8" fill="#FFFFFF" />
+  <rect x="52" y="64" width="46" height="32" rx="8" fill="url(#scooterRed)" />
+  <path d="M98 92H142L158 58H142L126 84H98V92Z" fill="url(#scooterRed)" />
+  <path d="M68 106C76 86 106 86 118 102H154C162 90 182 90 188 106" stroke="#171717" stroke-width="6" stroke-linecap="round" />
+  <circle cx="136" cy="44" r="10" fill="#171717" />
+  <path d="M126 58C126 52 131 48 137 48C143 48 148 52 148 58L142 78H126V58Z" fill="#E53935" />
+  <circle cx="75" cy="80" r="6" fill="#FFFFFF" opacity="0.9" />
+</svg>
+

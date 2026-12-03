@@ -1,0 +1,10 @@
+{
+  "appId": "com.crimsonbite.driver",
+  "appName": "CrimsonBite Driver",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}
+
