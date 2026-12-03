@@ -27,10 +27,6 @@ export default function AdminLoginPage() {
         setMode('OTP');
         showToast('Security OTP sent to your registered phone!', 'info');
       } else if (res?.token && res?.admin) {
-        onSuccess(res);
-      } else {
-        showToast('Unexpected server response. Please try again.', 'error');
-      }
         completeLogin(res.token, res.admin);
         showToast(
           res.otpStatus === 'NOT CONFIGURED'
@@ -38,6 +34,8 @@ export default function AdminLoginPage() {
             : `Welcome back, ${res.admin.name}`,
           'success'
         );
+      } else {
+        showToast('Unexpected server response. Please try again.', 'error');
       }
     } catch (err) {
       setError(err.message || 'Invalid credentials');
