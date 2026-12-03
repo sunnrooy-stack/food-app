@@ -23,10 +23,14 @@ export default function AdminLoginPage() {
     setLoading(true);
     try {
       const res = await adminApi.login(email, password);
-      if (res.otpRequired) {
+      if (res?.otpRequired) {
         setMode('OTP');
         showToast('Security OTP sent to your registered phone!', 'info');
-      } else if (res.token && res.admin) {
+      } else if (res?.token && res?.admin) {
+        onSuccess(res);
+      } else {
+        showToast('Unexpected server response. Please try again.', 'error');
+      }
         completeLogin(res.token, res.admin);
         showToast(
           res.otpStatus === 'NOT CONFIGURED'
