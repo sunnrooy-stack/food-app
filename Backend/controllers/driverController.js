@@ -192,10 +192,14 @@ exports.getMe = asyncHandler(async (req, res) => {
 
 exports.updateProfile = asyncHandler(async (req, res) => {
   const { full_name, email, city, profile_photo } = req.body;
-  if (full_name !== undefined && !String(full_name).trim()) {
-    throw new AppError('Full name is required.', 400);
+  if (
+    full_name !== undefined &&
+    req.driver?.full_name &&
+    String(full_name).trim().toLowerCase() !== String(req.driver.full_name).trim().toLowerCase()
+  ) {
+    throw new AppError('Registered driver name cannot be edited. Contact Admin for legal name corrections.', 403);
   }
-  const driver = await DriverModel.updateProfile(req.driver.id, { full_name, email, city, profile_photo });
+  const driver = await DriverModel.updateProfile(req.driver.id, { email, city, profile_photo });
   res.json({ success: true, message: 'Profile updated.', driver });
 });
 

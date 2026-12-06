@@ -35,19 +35,29 @@ router.post('/kyc/pan/verify', driverController.verifyPan);
 router.post('/kyc/documents', upload.single('file'), driverController.uploadKycDocument);
 router.get('/kyc/documents/:docType/file', driverController.getProtectedDocumentFile);
 router.post('/kyc/bank', driverController.saveBankAccount);
+router.get('/bank-details', driverController.getKyc);
+router.put('/bank-details', driverController.saveBankAccount);
 router.post('/kyc/submit', driverController.submitKyc);
 router.patch('/kyc/resubmit', driverController.submitKyc);
 router.post('/kyc/bypass', driverController.bypassKyc);
 
 // Availability, Dashboard & Live GPS
 router.post('/availability', driverController.toggleOnline);
+router.post('/online/enable', (req, res, next) => { req.body.is_online = true; next(); }, driverController.toggleOnline);
+router.post('/online/disable', (req, res, next) => { req.body.is_online = false; next(); }, driverController.toggleOnline);
 router.get('/dashboard', driverController.getDashboard);
 router.post('/location', driverController.updateLocation);
+router.get('/location/status', driverController.getMe);
 
 // Orders & Live Delivery
 router.get('/orders', driverController.listAvailableOrders);
 router.get('/orders/available', driverController.listAvailableOrders);
 router.get('/orders/history', driverController.getDeliveryHistory);
+router.get('/earnings/today', driverController.getEarnings);
+router.get('/earnings/daily', driverController.getEarnings);
+router.get('/earnings/weekly', driverController.getEarnings);
+router.get('/earnings/monthly', driverController.getEarnings);
+router.get('/earnings/history', driverController.getEarnings);
 router.get('/orders/:id', driverController.getOrderDetails);
 router.post('/orders/:id/accept', driverController.acceptOrder);
 router.post('/orders/:id/reject', driverController.rejectOrder);
