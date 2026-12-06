@@ -91,6 +91,9 @@ router.get('/promotions', adminController.listPromotions);
 router.post('/coupons', adminController.createCoupon);
 router.patch('/coupons/:id', adminController.toggleCoupon);
 router.delete('/coupons/:id', adminController.deleteCoupon);
+router.get('/incentives', adminController.listPromotions);
+router.post('/incentives', adminController.createCoupon);
+router.patch('/incentives/:id', adminController.toggleCoupon);
 router.post('/banners', adminController.createBanner);
 router.delete('/banners/:id', adminController.deleteBanner);
 

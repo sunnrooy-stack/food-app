@@ -101,6 +101,10 @@ export const adminApi = {
   toggleCoupon: (id, is_active) =>
     adminRequest(`/admin/coupons/${id}`, { method: 'PATCH', body: JSON.stringify({ is_active }) }),
   deleteCoupon: (id) => adminRequest(`/admin/coupons/${id}`, { method: 'DELETE' }),
+  listIncentives: () => adminRequest('/admin/incentives'),
+  createIncentive: (payload) => adminRequest('/admin/incentives', { method: 'POST', body: JSON.stringify(payload) }),
+  toggleIncentive: (id, is_active) =>
+    adminRequest(`/admin/incentives/${id}`, { method: 'PATCH', body: JSON.stringify({ is_active }) }),
   createBanner: (payload) => adminRequest('/admin/banners', { method: 'POST', body: JSON.stringify(payload) }),
   deleteBanner: (id) => adminRequest(`/admin/banners/${id}`, { method: 'DELETE' }),
 
