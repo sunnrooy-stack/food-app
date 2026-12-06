@@ -48,48 +48,6 @@ export default function SettingsScreen() {
 
       <div className="p-4 space-y-4">
         <div className="bg-white rounded-3xl border border-neutral-100 divide-y divide-neutral-100 overflow-hidden">
-          <div className="p-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-red-50 text-[#E53935] flex items-center justify-center">
-                <Bell className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-display font-bold text-sm text-[#171717]">Push Order Alerts</p>
-                <p className="text-xs text-neutral-500">Receive real-time delivery popups</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => updateField({ push_alerts: !form.push_alerts })}
-              className={`w-12 h-7 rounded-full p-1 transition flex items-center ${
-                form.push_alerts ? 'crimson-gradient justify-end' : 'bg-neutral-300 justify-start'
-              }`}
-            >
-              <span className="w-5 h-5 rounded-full bg-white shadow" />
-            </button>
-          </div>
-
-          <div className="p-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-red-50 text-[#E53935] flex items-center justify-center">
-                <Volume2 className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-display font-bold text-sm text-[#171717]">Ringtone Alert Sound</p>
-                <p className="text-xs text-neutral-500">Play sound on incoming requests</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => updateField({ sound_alerts: !form.sound_alerts })}
-              className={`w-12 h-7 rounded-full p-1 transition flex items-center ${
-                form.sound_alerts ? 'crimson-gradient justify-end' : 'bg-neutral-300 justify-start'
-              }`}
-            >
-              <span className="w-5 h-5 rounded-full bg-white shadow" />
-            </button>
-          </div>
-
           <div className="p-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-red-50 text-[#E53935] flex items-center justify-center">
