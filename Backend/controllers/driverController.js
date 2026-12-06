@@ -320,7 +320,19 @@ exports.bypassKyc = asyncHandler(async (req, res) => {
 });
 
 exports.toggleOnline = asyncHandler(async (req, res) => {
-  const { is_online } = req.body;
+  const { is_online, lat, lng } = req.body;
+  if (Boolean(is_online)) {
+    const numLat = Number(lat);
+    const numLng = Number(lng);
+    if (!Number.isFinite(numLat) || !Number.isFinite(numLng) || numLat < -90 || numLat > 90 || numLng < -180 || numLng > 180) {
+      return res.status(400).json({
+        success: false,
+        status: 'OFFLINE',
+        error: 'GPS_LOCATION_REQUIRED',
+        message: 'Enable device location before going online.',
+      });
+    }
+  }
   const driver = await DriverModel.setOnlineStatus(req.driver.id, Boolean(is_online));
   const io = getIO();
   if (io) {

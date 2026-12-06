@@ -29,8 +29,14 @@ export const driverApi = {
   bypassKyc: () => driverRequest('/driver/kyc/bypass', { method: 'POST' }),
 
   // Availability & Dashboard
-  toggleOnline: (is_online) =>
-    driverRequest('/driver/availability', { method: 'POST', body: JSON.stringify({ is_online }) }),
+  toggleOnline: (is_online, location = null) =>
+    driverRequest('/driver/availability', {
+      method: 'POST',
+      body: JSON.stringify({
+        is_online,
+        ...(location ? { lat: location.lat, lng: location.lng, accuracy: location.accuracy, timestamp: location.timestamp } : {}),
+      }),
+    }),
   getDashboard: () => driverRequest('/driver/dashboard'),
   updateLocation: (payload) =>
     driverRequest('/driver/location', { method: 'POST', body: JSON.stringify(payload) }),

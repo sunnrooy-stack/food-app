@@ -121,8 +121,8 @@ export function DriverAuthProvider({ children }) {
     return res;
   };
 
-  const toggleOnline = async (nextOnline) => {
-    const res = await driverApi.toggleOnline(nextOnline);
+  const toggleOnline = async (nextOnline, locationPayload = null) => {
+    const res = await driverApi.toggleOnline(nextOnline, locationPayload);
     const drv = normalizeDriver(res.driver);
     setDriver(drv);
     const sock = getDriverSocket();

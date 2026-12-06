@@ -3,6 +3,7 @@ import { Power, ShieldAlert } from 'lucide-react';
 import { useDriverAuth } from '@hooks/useDriverAuth';
 import { useNetworkStatus } from '@hooks/useNetworkStatus';
 import { androidPermissionsService } from '@services/androidPermissionsService';
+import { locationService } from '@services/locationService';
 import { getDriverToken } from '@api/client';
 import { SCREENS } from '@utils/constants';
 import { useNavigation } from '@navigation/NavigationContext';
@@ -24,16 +25,32 @@ export default function OnlineSwitch({ compact = false }) {
     }
     setBusy(true);
     try {
+      let locationPayload = null;
       if (!isOnline) {
         try {
           await androidPermissionsService.requestLocationPermission();
           await androidPermissionsService.requestNotificationPermission().catch(() => null);
-        } catch {
-          // Allow going online even if browser geolocation times out or is unavailable
+          const pos = await locationService.getCurrentPosition();
+          if (!pos || !Number.isFinite(Number(pos.lat)) || !Number.isFinite(Number(pos.lng))) {
+            throw new Error('Unable to get your current location. Please try again.');
+          }
+          locationPayload = {
+            lat: Number(pos.lat),
+            lng: Number(pos.lng),
+            accuracy: Number(pos.accuracy || 0),
+            timestamp: Date.now(),
+          };
+        } catch (locErr) {
+          showToast(
+            locErr?.message || 'Location is required to receive delivery orders. Please turn on your device location.',
+            'error'
+          );
+          setBusy(false);
+          return;
         }
       }
 
-      const res = await toggleOnline(!isOnline);
+      const res = await toggleOnline(!isOnline, locationPayload);
       if (!isOnline) {
         await androidPermissionsService
           .startLocationService({
