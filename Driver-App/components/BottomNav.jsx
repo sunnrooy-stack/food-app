@@ -1,12 +1,12 @@
 import React from 'react';
-import { LayoutDashboard, Wallet, ClipboardList, User } from 'lucide-react';
+import { LayoutDashboard, Wallet, Flame, User } from 'lucide-react';
 import { SCREENS } from '@utils/constants';
 import { useNavigation } from '@navigation/NavigationContext';
 
 const TABS = [
   { id: SCREENS.HOME_DASHBOARD, label: 'Home', icon: LayoutDashboard },
   { id: SCREENS.EARNINGS_DASHBOARD, label: 'Earnings', icon: Wallet },
-  { id: SCREENS.DELIVERY_HISTORY, label: 'Deliveries', icon: ClipboardList },
+  { id: SCREENS.INCENTIVES_BONUSES, label: 'Incentives', icon: Flame },
   { id: SCREENS.DRIVER_PROFILE, label: 'Profile', icon: User },
 ];
 
