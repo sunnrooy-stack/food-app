@@ -32,7 +32,7 @@ const NAV_ITEMS = [
   { id: PAGES.CUSTOMERS, label: 'Customers', icon: Users },
   { id: PAGES.FINANCE, label: 'Payments & Finance', icon: Wallet },
   { id: PAGES.LIVE_MAP, label: 'Live Map', icon: MapPinned },
-  { id: PAGES.PROMOTIONS, label: 'Offers & Promos', icon: Tag },
+  { id: PAGES.PROMOTIONS, label: 'Incentives & Promos', icon: Tag },
   { id: PAGES.SUPPORT_NOTIFICATIONS, label: 'Support & Alerts', icon: BellRing },
   { id: PAGES.REPORTS, label: 'Reports & CSV', icon: BarChart3 },
   { id: PAGES.SETTINGS, label: 'System Settings', icon: Settings },
