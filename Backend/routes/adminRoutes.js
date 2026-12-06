@@ -35,6 +35,8 @@ router.post('/orders/:id/refund', adminController.processRefund);
 // Drivers & Driver KYC
 router.get('/drivers', adminController.listDrivers);
 router.get('/drivers/:id', adminController.getDriverDetails);
+router.get('/drivers/:id/earnings', adminController.getDriverDetails);
+router.get('/riders/earnings', adminController.listDrivers);
 router.get('/drivers/:id/kyc/documents/:docType/file', adminController.getDriverKycDocumentFile);
 router.post('/drivers/:id/kyc/review', adminController.reviewDriverKyc);
 router.patch('/drivers/:id/approve', adminController.reviewDriverKyc);
