@@ -735,30 +735,37 @@ exports.completeDelivery = async (driverId, orderId, otp) => {
 exports.getEarnings = async (driverId, period = 'daily') => {
   const days = period === 'monthly' ? 30 : period === 'weekly' ? 7 : 1;
   const since = new Date(Date.now() - days * 86400000);
-  const [txns, allEarned, settlements] = await Promise.all([
-    Transaction.find({ driverId: Number(driverId), type: 'DRIVER_EARNING', createdAt: { $gte: since } })
+  const { Order } = require('./mongoSchemas');
+  const [deliveredOrders, allDelivered, settlements] = await Promise.all([
+    Order.find({
+      driverId: Number(driverId),
+      status: 'DELIVERED',
+      updatedAt: { $gte: since },
+    })
       .sort({ id: -1 })
       .lean(),
-    Transaction.find({ driverId: Number(driverId), type: 'DRIVER_EARNING' }).lean(),
+    Order.find({ driverId: Number(driverId), status: 'DELIVERED' }).lean(),
     Settlement.find({ driverId: Number(driverId), entityType: 'DRIVER' }).sort({ id: -1 }).lean(),
   ]);
 
-  const totalEarnings = txns.reduce((s, t) => s + Number(t.amount || 0), 0);
-  const lifetimeEarned = allEarned.reduce((s, t) => s + Number(t.amount || 0), 0);
+  const totalEarnings = deliveredOrders.reduce((s, o) => s + Number(o.driverEarning || 45), 0);
+  const lifetimeEarned = allDelivered.reduce((s, o) => s + Number(o.driverEarning || 45), 0);
   const settledTotal = settlements.reduce((s, p) => s + Number(p.netAmount || 0), 0);
 
   return {
     period,
     totalEarnings,
-    deliveriesCount: txns.length,
+    deliveriesCount: deliveredOrders.length,
     walletBalance: Math.max(0, lifetimeEarned - settledTotal),
-    breakdown: txns.map((t) => ({
-      id: t.id,
-      order_id: t.orderId,
-      reference_id: t.referenceId,
-      total_earning: t.amount,
-      description: t.description,
-      created_at: t.createdAt,
+    breakdown: deliveredOrders.map((o) => ({
+      id: o.id,
+      order_id: o.id,
+      order_number: o.orderNumber || `ORD-${o.id}`,
+      restaurant_name: o.restaurantName || 'Restaurant',
+      total_earning: Number(o.driverEarning || 45),
+      distance_km: Number(o.distanceKm || 0),
+      description: `Delivery #${o.orderNumber || o.id}`,
+      created_at: o.deliveredAt || o.updatedAt || o.createdAt,
     })),
   };
 };
